@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About HTML Viewer</title>
+<meta name="theme-color" content="#07130b">
+<style>
+:root{--bg:#07130b;--p:#102719;--b:#315d3e;--g:#54a96d;--l:#8be6a2;--t:#e0f3e4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:1.9rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.6em 0 .4em;color:var(--l)}
+p,li{color:var(--t)}a{color:var(--l)}a:focus-visible,.back:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+.card{background:var(--p);border:1px solid var(--b);border-radius:12px;padding:12px 16px;margin:10px 0}
+.back{display:inline-block;margin-bottom:12px;padding:10px 14px;border:1px solid var(--b);border-radius:10px;background:var(--p);color:var(--l);text-decoration:none;min-height:40px}
+code{background:var(--p);border:1px solid var(--b);border-radius:6px;padding:1px 6px;font-family:ui-monospace,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid var(--b);padding:6px 10px;text-align:left}th{background:var(--p)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Back to the editor</a>
+<h1>About HTML Viewer</h1>
+<p>A free editor and previewer that runs entirely in your browser. Write HTML, CSS and JavaScript, or Markdown, check them for mistakes, format them and see the result. Nothing is uploaded: your code and documents stay on your device.</p>
+
+<h2>Two sections</h2>
+<div class="card"><strong>Code</strong> has separate HTML, CSS and JavaScript tabs, a live preview in a sandboxed frame, mistake finding, formatting, minify, find and replace, split view and developer tools.</div>
+<div class="card"><strong>Markdown</strong> has a live preview with maths, diagrams, coloured code, footnotes, alerts and tick boxes, a toolbar, an outline, a checker and formatter, a table editor, versions you can compare, and export to Markdown, web page, text, Word, EPUB, Rich Text, PNG, JPEG and PDF.</div>
+
+<h2>Privacy</h2>
+<ul>
+<li>Your code and documents are saved only in this browser. A share link contains the code itself, so anyone who has the link can read it.</li>
+<li>Previews run in a sandbox that cannot reach the editor, its storage or your cookies.</li>
+<li>The only network uses are optional: the AI assistant (your own key, sent only when you press Run) and the connection lookup for live editing together.</li>
+</ul>
+
+<h2>What’s new</h2>
+<ul>
+<li>Word wrap that keeps colours and line numbers, minimap, bookmarks, custom shortcuts, right-click menu, open folder, replace across documents, syntax tree and four editor themes.</li>
+<li>Gantt, class, ER, journey and git diagrams; several cursors; picture caption and size; merging table cells.</li>
+<li>Plugins, online grammar check, Markdown share links, breadcrumbs, edited time, indent guides, other-tab warning, code line numbers and folding.</li>
+<li>A rewritten Markdown core that follows the CommonMark rules, a picture gallery (a <code>gallery</code> code block with a click-to-enlarge viewer), and pictures kept inside the text now appear in Word, Rich Text and EPUB files.</li>
+<li>Pictures can be resized by dragging in the Markdown preview; the table editor can merge and split cells; Find mistakes has offline English grammar tips with Fix buttons; Minify renames local variables safely; a picture export asks before fetching pictures from other websites.</li>
+<li>This About page, which the About dialog already pointed to.</li>
+</ul>
+
+<h2>Known limits</h2>
+<p>These are measured or documented, not hidden.</p>
+<table>
+<tr><th>Area</th><th>Status</th></tr>
+<tr><td>CommonMark</td><td>The Markdown engine follows the CommonMark rules. Against two independent CommonMark programs (markdown-it and micromark) it gave the same HTML on more than 55,000 test documents, except where raw HTML is filtered on purpose (only a safe list of tags and attributes is kept). The official 655-example file has not been run since the rewrite.</td></tr>
+<tr><td>Browsers and devices</td><td>Tested in headless Chromium only. Firefox, Safari, Edge and real phones have not been tried.</td></tr>
+<tr><td>Screen readers</td><td>Automated accessibility checks pass, but TalkBack, NVDA and VoiceOver have not been used.</td></tr>
+<tr><td>Online services</td><td>The AI assistant and live editing over the internet were tested with stand-ins only.</td></tr>
+<tr><td>Word, Rich Text and EPUB</td><td>Pictures kept inside the text are included. Pictures that live on other websites are not downloaded, so they appear as their description in square brackets, and diagrams appear as text. A picture export (.png) asks first and then fetches them.</td></tr>
+<tr><td>Grammar tips</td><td>English only, rule based and cautious: they miss many mistakes on purpose so that false alarms stay rare. Nothing leaves your device.</td></tr>
+<tr><td>JavaScript checker</td><td>Reports the first syntax error only.</td></tr>
+</table>
+
+<h2>License</h2>
+<p>Free to use under the MIT License, provided as is, without any warranty. Read the full text in <a href="LICENSE.txt">LICENSE.txt</a>. The JavaScript parser (Acorn) is included under its own MIT license: <a href="LICENSE-acorn.txt">LICENSE-acorn.txt</a>.</p>
+
+<h2>Contact</h2>
+<p>Found a problem or want something added? <a href="https://github.com/sifat8668/HTML-viewer/issues" rel="noopener">Open an issue on GitHub</a>.</p>
+</main>
+</body>
+</html>
