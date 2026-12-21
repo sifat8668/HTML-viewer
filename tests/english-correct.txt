@@ -1,0 +1,42 @@
+# A short guide
+
+A university is a good place to study. An hour passed before an honest person arrived. She bought a European car and a one-time pass.
+An unusual idea can be a unique idea. A useful tool is not always an obvious one. An umbrella and an elephant walked into a historic hotel.
+
+He goes to school every day, and she does the dishes. It has been a long week. They were happy to help us, and we were glad to see them.
+I am sure that its own colour is blue. It's a nice day, and it's been fun. The dog wagged its tail. Its colour is blue.
+You're welcome to bring your own lunch. They're ready, and their house is near; there are many reasons to visit. They live in their very own world.
+
+There is one problem, but there are two solutions. There are a lot of people here. There is a lot to do. There is no doubt, and there are no doubts.
+This is better than that. More than once, she said no. I would rather walk than drive. First stir, then bake. I will do it later then.
+If I were you, I would go. It is important that he go home early. Did he go? Will she come? Does it work? Make it work, and let it go.
+I saw it happen. Help it grow. They watched it burn. We asked her to read it, and she read it twice.
+
+She said that an HTML page and a SQL query are not the same as an MBA. A UI is not an API. The X-ray showed nothing.
+This results in a faster build. This changes the plan. That file is large. Those who wait will see. These results are good.
+Do not lose the keys; a loose screw is a danger. This will affect the result, and the effect is clear. You should have called, and you must have known.
+
+He doesn't know. She can't come. It isn't here. We aren't ready, and they weren't there. I'm glad, and I've seen it. That's all, and here's the thing.
+Wait, what? Really? Yes! She said it. Then she left. See e.g. the next page, i.e. the one after this one. Dr. Smith and Mrs. Jones met in St. Louis.
+The version is v1.2 and the file is notes.md, so open notes.md and read it. Visit example.com for more. The price is $5 and $10.
+
+She looked at the *a* and *b* values, then at the _i_ index. Use `dont` and `an apple` and `their is` as plain examples.
+See [the the guide](https://example.com/an-apple/dont/the-the/) and https://example.com/dont/its/the-the/ for details.
+
+- a first item
+- an item with an owl
+- the last item
+
+> A quotation can be short.
+
+| dont | the the |
+| --- | --- |
+| a elephant | b |
+
+```js
+const x = "She dont go to the the school";
+```
+
+    she dont go here
+
+La rapidité du service est remarquable et la cuisine est très bonne. Esta es una frase en español sin errores, y también es larga.

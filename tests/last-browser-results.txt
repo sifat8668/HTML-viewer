@@ -1,0 +1,324 @@
+PASS load: no console or page errors
+PASS PWA: installability errors
+PASS PWA: manifest parsed, 3 icons, no warnings
+PASS PWA: icons load (200, real PNG size)
+PASS SW: active and controlling after reload
+PASS SW: cache holds required files
+PASS offline: reload works and editor is usable
+PASS offline: Markdown section works offline
+PASS update: new index.html is served on the FIRST reload (no stale cache)
+PASS update: changed service worker shows the Update ready dialog
+PASS update: old caches are deleted by the new worker
+PASS code: html + css + js preview, "$" patterns kept intact
+PASS code: tabs keep their own text
+PASS security: preview cannot reach the editor (real sandbox)
+PASS security: preview iframe has no allow-same-origin
+PASS security: forged message from the page itself is ignored
+PASS md: switch sections, own document list, tabs/toolbar swap
+PASS md: code editors are not listed in the Markdown section (and vice versa)
+PASS md: real typing, list continuation and termination
+PASS md: ordered list and quote continuation
+PASS md tool: bold wraps selection
+PASS md tool: bold unwraps
+PASS md tool: italic with no selection
+PASS md tool: strikethrough
+PASS md tool: inline code
+PASS md tool: code block
+PASS md tool: bullet list on 2 lines
+PASS md tool: bullet list toggles off
+PASS md tool: numbered list
+PASS md tool: task list
+PASS md tool: quote
+PASS md tool: list kinds convert (bullet to numbered)
+PASS md tool: link keeps selected text
+PASS md tool: image
+PASS md tool: heading up
+PASS md tool: heading up twice then down
+PASS md tool: table at start
+PASS md tool: divider after text
+PASS md tool: collapsible section
+PASS md tool: footnote adds reference and definition
+PASS md tool: alert dialog inserts a WARNING box
+PASS md tool: undo and redo restore text (real browser history)
+PASS md tool: Ctrl+B and Ctrl+K shortcuts
+PASS md: outline lists headings and jumps to the chosen one
+PASS md: Alt+Down jumps to the next heading
+PASS md: statistics dialog counts words and reading time
+PASS md: export as .html, .txt and .md produce the right content
+PASS md: preview renders; split view updates while typing
+PASS md: ticking a checkbox in the preview edits the source
+PASS md: preview shows alerts, footnotes, headings ids, details, emoji, tables
+PASS md: new/duplicate/rename/close document and Restore deleted
+PASS md: Clear all then Restore deleted brings everything back
+PASS md: file import (.md) opens a Markdown document in the Markdown section
+PASS md: section is the right one after reopening (Keep code ON)
+PASS md: both sections survive a reopen
+PASS sections: menu items match the section, and hidden ones are really hidden
+PASS sections: arrow keys on the section switch change section
+PASS sections: Export file in Markdown downloads "Document 1.md" with the exact text
+PASS sections: importing an .html file from the Markdown section switches to Code
+PASS sections: duplicate in the Markdown section keeps kind and text
+PASS install shortcut ?new=md opens the Markdown section and cleans the address
+PASS storage failure: warning dialog instead of silent loss
+PASS corrupted saved data: damaged copy kept, dialog shown, app usable
+PASS corrupted saved data: wrong-shape entries are cleaned, valid ones kept
+PASS crash recovery: unsaved Markdown comes back after a reload
+PASS navigation: Back closes the preview and keeps the app
+PASS mobile Pixel 5 portrait [code]: no sideways scrolling, controls fit and are tappable
+PASS mobile Pixel 5 portrait [md]: no sideways scrolling, controls fit and are tappable
+PASS mobile small phone 320x568 [code]: no sideways scrolling, controls fit and are tappable
+PASS mobile small phone 320x568 [md]: no sideways scrolling, controls fit and are tappable
+PASS mobile phone landscape 740x360 [code]: no sideways scrolling, controls fit and are tappable
+PASS mobile phone landscape 740x360 [md]: no sideways scrolling, controls fit and are tappable
+PASS listeners and memory do not grow over 150 repeated operations
+PASS large file: 3 MB HTML opens, typing stays responsive, diagnostics finish
+PASS large Markdown (2 MB): preview, format and check finish quickly
+PASS JS: 30 valid modern snippets give no error
+PASS JS: 12 broken snippets are all caught
+PASS HTML: 12 valid documents give no error
+PASS HTML: 8 broken documents are all caught (error or warning)
+PASS CSS: 16 valid modern stylesheets give no error or warning
+PASS CSS: 6 broken stylesheets are all caught
+PASS empty files give no diagnostics in any language
+PASS Bengali text is accepted in HTML, CSS comments, JS strings and Markdown
+PASS first visit opens the Code section
+PASS reopening shows the Markdown section if that is where you left (Keep code OFF)
+PASS search: finds text in every document of both sections and jumps to it
+PASS search: match case, whole word, regular expression, headings only
+PASS search: a bad regular expression is explained, not thrown
+PASS history: save, change, compare, restore
+PASS history: a version is saved automatically while you write
+PASS compare two documents shows the differences
+PASS templates: README template, save your own, delete it
+PASS templates: a date placeholder is filled in
+PASS templates: code starters fill all three tabs
+PASS command palette: opens with Alt+Shift+K, runs a command by typing, remembers it
+PASS command palette: jumps to a heading and opens another document
+PASS focus mode hides the chrome and leaves again
+PASS presentation: slides split on dividers, arrows move, Escape leaves
+PASS spell check: on in Markdown, off in code, can be switched
+PASS writing suggestions appear in Find mistakes for Markdown
+PASS keyboard help lists the new shortcuts
+PASS editor colours Markdown (headings, fences, code, links, quotes)
+PASS real preview: maths draw, diagrams draw, code is coloured
+PASS real preview: a clicked diagram keeps the page responsive and offers its source in exports
+PASS export: DOCX, EPUB, RTF, PNG and JPEG files are real
+PASS share target: a file shared from another app opens as a Markdown document
+PASS share target: shared text becomes a Markdown note
+PASS dragging a file onto the page opens it (HTML goes to Code, .md to Markdown)
+PASS manifest: share target, file handlers and shortcuts are accepted without warnings
+PASS Markdown editing stays responsive on a 1.5 MB document and on a 100,000 character line
+PASS AI: nothing is sent when the dialog opens, and the request carries your key, model and text
+PASS AI: the result replaces the selection, and the key is not kept unless you ask
+PASS AI: "Remember the key" stores it, reopening fills it in, "Forget" removes it
+PASS AI: a service error is shown in plain words
+PASS AI: translation asks for a language, then sends it
+PASS AI: the table of contents is made locally, with no request and no key
+PASS AI: offline and too-long text are refused before anything is sent
+PASS live session: invitation and reply codes connect two pages
+PASS live session: typing on both sides at once ends with identical text
+PASS live session: a burst of fast typing from both people converges
+PASS live session: the caret stays put when the other person types before it
+PASS live session: the live badge shows and ending the session tells the other side
+PASS live session: after it ends, both keep their text and editing still works
+SKIP accessibility (axe) with the command palette dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the search dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the version history dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the templates dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the outline dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the statistics dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the export dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the compare documents dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the AI assistant dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the live session dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the restore deleted dialog open :: SKIPPED: axe-core is not installed
+PASS mobile: dialogs fit a phone screen without sideways scrolling
+PASS toolbar: Math wraps a selection inline, or makes a block when nothing is selected
+PASS toolbar: Diagram inserts a flowchart that the preview can draw
+PASS toolbar: Picture puts a small image inside the text, and refuses a large one
+PASS table editor: make a table in the grid and apply it
+PASS table editor: edit an existing table (add a column, sort, change a heading)
+PASS table editor: rows pasted from a spreadsheet fill the grid
+PASS front matter editor: add details, edit them again, and see warnings
+PASS preview look: theme, font and your own CSS reach the preview; Reset undoes it
+PASS scroll sync: scrolling the editor scrolls the preview beside it
+PASS preview: shows progress and a Top button while scrolling
+PASS preview: pictures that do not load and links to missing headings are flagged
+PASS HTML of the preview can be viewed
+PASS pin: a pinned document moves to the top with a star, and the menu offers Unpin
+PASS high contrast switches on, is remembered, and switches off
+PASS backup: save everything, then restore it in another browser profile
+PASS backup: a file that is not a backup is refused
+PASS zip: download everything, then open that zip elsewhere
+PASS convert: an HTML page and a Word file become Markdown documents
+PASS opening several files at once, and a .txt file in the Markdown section
+SKIP accessibility (axe) with the table editor dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the front matter dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the preview look dialog open :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe) with the HTML source dialog open :: SKIPPED: axe-core is not installed
+PASS mobile: the new dialogs fit a phone screen
+PASS gallery: a fenced gallery block becomes a grid of figures with captions
+PASS gallery: pictures are keyboard buttons with alt text and lazy loading
+PASS gallery: plain addresses work and a block without pictures stays a code block
+PASS gallery: captions can use Markdown and unsafe addresses are still blocked
+PASS gallery: opens a viewer with next, previous and close, keyboard and focus return
+PASS gallery: Tab stays inside the open viewer and clicking the dark area closes it
+PASS gallery: the Gallery toolbar button inserts a block made from the chosen files
+PASS js checker: three independent errors in different functions are all reported with their lines
+PASS js checker: an unclosed brace gives one error only
+PASS js checker: an error that cascades on the next lines gives one error only
+PASS js checker: a valid file gives no errors and a file with one error gives one
+PASS js checker: the "other errors may appear" note is only on the last finding
+PASS js checker: script blocks inside HTML get every error with the right line numbers
+PASS css columns: unknown property, empty value, bad value and a bad value on an indented line
+PASS css columns: second selector in a list, never-closed brace and comment, stray }
+PASS css columns: a one-line <style> block, a multi-line one and a style attribute
+PASS css columns: a JavaScript error inside a <script> block shows its real column
+PASS css columns: jump(line,column) puts the selection on the word at that column
+PASS edited time: two editors get different times and both survive a reload
+PASS edited time: the editor list shows it while the option text stays the name
+PASS edited time: saving unchanged text keeps the time, a real change updates it
+PASS edited time: data saved before this feature loads with no time and typing adds one
+PASS edited time: compare, restore-deleted and search dialogs show it
+PASS save conflict: opening a second tab does not warn the first one
+PASS save conflict: a tab that is up to date saves without any warning
+PASS save conflict: saving identical data again does not change the revision or warn anyone
+PASS save conflict: the older tab is warned, and its save is refused instead of overwriting the newer work
+PASS save conflict: Load theirs uses the other tab's text, then saving works normally
+PASS save conflict: Keep mine replaces the other tab's work and the other tab is then the one warned
+PASS save conflict: the third choice keeps both, mine as a new document next to theirs
+PASS save conflict: data saved before this feature (no revision) and emptied storage are not conflicts
+PASS high contrast, editor theme Forest: text, tags, attributes, strings, comments, line numbers and selection are 7:1 or better
+PASS high contrast, editor theme Pure black: text, tags, attributes, strings, comments, line numbers and selection are 7:1 or better
+PASS high contrast, editor theme Deep pine: text, tags, attributes, strings, comments, line numbers and selection are 7:1 or better
+PASS high contrast, editor theme Moss: text, tags, attributes, strings, comments, line numbers and selection are 7:1 or better
+PASS high contrast: a theme still changes the colours when high contrast is off, and high contrast wins when it is on
+PASS high contrast, preview theme auto (light device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast, preview theme auto (dark device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast, preview theme academic (light device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast, preview theme academic (dark device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast, preview theme minimal (light device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast, preview theme minimal (dark device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast, preview theme light (light device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast, preview theme dark (light device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast, preview theme sepia (light device): text, links, comments, strings, code and selection are 7:1 or better
+PASS high contrast: the check measures something (the same sepia preview without it has text below 7:1)
+PASS high contrast: exported and copied Markdown pages never get it, the on-screen preview does
+PASS shortcuts: the dialog lists the built-in keys
+PASS shortcuts: Preview moved to Ctrl+Alt+J, the new key opens it and the old key does nothing
+PASS shortcuts: the menu and the keyboard list show the new key
+PASS shortcuts: a combination that is already used is refused and the message says who uses it
+PASS shortcuts: a key that Preview gave up can be used by another action
+PASS shortcuts: Backspace and recording the original key bring the original back
+PASS shortcuts: Reset all restores every original key
+PASS shortcuts: a changed key survives a reload
+PASS plugins: a plugin can be pinned to the toolbar or to the status bar
+PASS plugins: the pinned button runs the plugin on the text
+PASS plugins: a plugin that returns HTML shows it in a panel under the editor, in a sandbox with scripts off
+PASS plugins: hostile output is cleaned, and nothing in the panel can run script
+PASS plugins: even uncleaned HTML cannot run script in the panel (sandbox and policy hold on their own)
+PASS plugins: the panel closes, and a deleted plugin loses its button
+PASS plugins: pinned buttons are there again after a reload
+PASS open folder: the dialog shows a tree with counts and sizes, and says what was skipped
+PASS open folder: the filter box hides files and empty folders, and clearing shows them again
+PASS open folder: Select none, then choose two files, and only those open
+PASS open folder: more than 60 files are limited to 60, and a progress line counts them
+PASS open folder: two files with the same name from different folders keep their folder in the name
+PASS open folder: an empty folder or one without text files opens no dialog and says why
+PASS open folder: where the browser has showDirectoryPicker it reads the folder tree, leaving out node_modules and .git
+PASS open folder: the folder chooser (a real directory) lists its files with their folders
+PASS cursors: add cursor below and above from the menu, then typing goes to every cursor
+PASS cursors: Select all matches puts a cursor on every match; Backspace and typing work on all
+PASS cursors: Back to one cursor clears the extra cursors
+PASS cursors: an IME composition keeps the cursors, and the finished text goes to every cursor
+PASS cursors: a paste or any edit the browser makes itself is copied to the other cursors
+PASS cursors: undo drops the extra cursors instead of copying the undo
+PASS wrap: colours stay on while wrapping; the textarea text is invisible under them
+PASS wrap: one numbered block per line, numbered 1 to n in order, and a number is drawn from it
+PASS wrap: the layer is exactly as tall as the textarea text for every prefix of a tricky document, at four widths (lines break in the same places)
+PASS wrap: each line block starts exactly where the same line starts in the textarea (first row), so its number sits on the first row
+PASS wrap: typing, Enter, Backspace and undo keep the layer exactly in step with the text
+PASS wrap: opening a comment recolours the lines after it; closing it brings the tag colours back
+PASS wrap: select all and delete leaves one empty numbered line; undo brings everything back
+PASS wrap: after Enter in a long file the numbers near the screen are right at once and every number is right a moment later
+PASS wrap: a file over 6,000 lines or 300,000 characters keeps plain wrapped text and says so; the layer comes back when it shrinks
+PASS wrap: Go to line scrolls to the right place even when many lines above are wrapped
+PASS wrap: the find marker is on the right row of a wrapped line, and covers a match that wraps across two rows
+PASS wrap: bracket markers are drawn on the characters, also on a lower row
+PASS wrap: extra cursors are drawn on wrapped lines at the right row
+PASS wrap: the minimap maps scroll positions to lines using the real, wrapped heights
+PASS wrap: high contrast colours the layer and its numbers too
+PASS wrap: the diagnostics underline and the red number follow the line, even after lines are added above
+PASS wrap: turning wrap off removes the layer and brings the normal numbers back; turning it on again rebuilds it
+PASS wrap: the choice is remembered over a reload and the layer is there again
+PASS wrap: typing in a 3,000-line wrapped file is not much slower than typing without wrap
+PASS put: replacing a text sends one input event, keeps native undo and is fast
+PASS put: a big replacement (thousands of lines) is instant and Undo, Ctrl+Z, Redo and Ctrl+Y still work until you type
+PASS pictures: a click on a picture in the preview selects it and shows four handles and its width in percent
+PASS pictures: dragging a corner handle changes the width live and writes it into the text; a Markdown picture becomes an HTML picture and nothing else in the text changes
+PASS pictures: the preview is not rebuilt while you resize, so the picture stays selected and focus stays in the preview
+PASS pictures: one undo brings the Markdown picture back
+PASS pictures: the second of two pictures with the same address and name is the one that changes, and its title is kept
+PASS pictures: an HTML picture keeps its own attributes; old width, height and style size are replaced
+PASS pictures: keyboard: Enter selects, + and − change by 5, Shift+arrows by 1, 0 gives the original size, Escape finishes
+PASS pictures: a picture written as ![alt][name] is found through its definition and becomes an HTML picture
+PASS pictures: pictures inside a link or a gallery cannot be selected and are not changed
+PASS pictures: a picture that is no longer in the text is not guessed: nothing changes and you are told
+PASS pictures: a picture in a table cell and one in a list item are resized in place
+PASS pictures: exported and copied pages have no resize script, handles or tab stops
+PASS merged tables: Shift+click selects a rectangle of cells, the summary says how many, and Merge cells joins them into one cell over two rows and two columns
+PASS merged tables: Apply writes an HTML table with colspan, rowspan, header scope and alignment, and the preview shows the merged cell
+PASS merged tables: reopening the HTML table gives the same merged cell in the grid, and Apply writes exactly the same text again
+PASS merged tables: Split cell turns it back into a normal pipe table, and simple formatting comes back as Markdown
+PASS merged tables: the heading row cannot be merged with the rows below it, but headings can be merged across columns
+PASS merged tables: a selection that touches part of a merged cell grows to the whole merged cell
+PASS merged tables: adding a row inside a merged area makes it taller, deleting a column inside makes it narrower, and sorting is refused while cells are merged
+PASS merged tables: Shift+arrow keys select cells (left and right only at the edge of the text), Escape clears the selection first and then closes the dialog
+PASS merged tables: dragging from one cell to another selects the cells between them
+PASS merged tables: Select cells mode needs no keyboard: tap one cell, tap another, and the area between is selected
+PASS merged tables: a table the grid cannot keep whole (class, caption, nested table, block content) is not opened, and you are told to edit it as HTML
+PASS merged tables: a plain HTML table without merges opens in the grid and is saved back as a pipe table
+PASS merged tables: a table with a column that is short in some rows and a rowspan of 0 is read correctly
+PASS merged tables: the menu entry Merge table cells opens the grid editor with the table under the cursor
+PASS grammar: the helper is not loaded until Find mistakes is used on Markdown text
+PASS grammar: Find mistakes on Markdown shows grammar findings, with Fix buttons, in place of the older duplicates
+PASS grammar: Fix changes only that place, keeps the dialog open and the list shrinks
+PASS grammar: one fix can lead to the next: "dont" first, then the verb after it
+PASS grammar: fixing every finding one by one ends with a clean list and the corrected text
+PASS grammar: a Fix is refused when the text changed after the check, and the list is checked again
+PASS grammar: a correct Markdown text gets no grammar findings and the grammar file is cached for offline use
+PASS minify: scripts load only when Minify is used, and local names are shortened with the same result
+PASS minify: one Undo brings the original text back
+PASS minify: a function with eval keeps its names, and a syntax error stops Minify with nothing changed
+PASS minify: if the safety net finds a difference the older safe minifier is used (the code still works)
+PASS minify: CSS shortens colours, zeros and spaces, and the browser reads the result exactly like the original
+PASS minify: if the browser reads the new CSS differently the older minifier is used
+PASS minify: in an HTML page the style blocks use the CSS minifier and scripts and pre text are left alone
+PASS minify: minify.js is in the offline cache list, and Markdown says Minify is for code
+PASS picture export: a page without pictures from other websites exports at once and asks nothing
+PASS picture export: it asks first, and nothing is fetched until you say yes
+PASS picture export: "Leave them out" fetches nothing and puts a labelled box where the picture was
+PASS picture export: closing the question with Escape counts as no
+PASS picture export: a site that gives no permission (no CORS), a reply that is not a picture and a missing file each become a box; a good picture is included
+PASS picture export: the same picture used twice is fetched once, and at most 30 different pictures are fetched
+PASS picture export: a picture that is too big or too slow is left out and the export still finishes
+PASS picture export: pictures written into the page as data stay as they are and never ask
+PASS live undo: Ctrl+Z takes back only my typing, not the other person's
+PASS live undo: Ctrl+Y and Ctrl+Shift+Z redo it
+PASS live undo: the menu actions and the browser's history events use it too
+PASS live undo: nothing of mine left means the text is not touched
+PASS live undo: after the session ends the normal undo works again
+PASS large file: the save waits for a longer pause, and hiding the tab saves at once
+PASS large file: a bookmark still moves down when lines are typed above it
+PASS fast edit: edits in two parts come back into the full text and are stored
+PASS fast edit: hiding the tab stores what was typed
+PASS fast edit: typing stays quick (measured)
+PASS flowchart: no node overlaps a group box it does not belong to (300 random diagrams)
+PASS show in code: exact even after a script moved the element
+PASS show in code: comments, ">" inside attributes and textarea text do not shift it
+PASS show in code: an element made by a script says so
+PASS show in code: the page scripts and exports never see the marks
+PASS 360 px: the table dialogs stay inside the screen
+PASS 360 px: the preview zoom and size controls wrap as whole groups
+SKIP accessibility (axe, WCAG 2.1 A/AA) [code section] :: SKIPPED: axe-core is not installed
+SKIP accessibility (axe, WCAG 2.1 A/AA) [md section] :: SKIPPED: axe-core is not installed

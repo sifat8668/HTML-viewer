@@ -1,0 +1,81 @@
+=== closures
+var out=[];function mk(start){var count=start;return {inc:function(){return ++count},get:()=>count}}
+var a=mk(5),b=mk(10);a.inc();a.inc();b.inc();out.push(a.get(),b.get())
+=== shadowing
+var out=[];var x=1;function f(x){var y=x+1;{let x=y*2;out.push(x)}return x}out.push(f(10),x)
+=== a global name used inside a function that has locals
+var out=[];var a=100;function f(first,second){var third=first+second;return third+a}out.push(f(1,2))
+=== implicit global assignment
+var out=[];function f(p){q=p*2;return q}f(4);out.push(q)
+=== default values and rest
+var out=[];function f(a,b=a+1,{c,d=5}={c:1},...rest){return [a,b,c,d,rest.length]}out.push(f(1),f(1,2,{c:3},4,5))
+=== destructuring
+var out=[];const [p,[q,r],{s,t:u}]=[1,[2,3],{s:4,t:5}];function g({a,b:{c}},[d,,e]){return a+c+d+e}out.push(p,q,r,s,u,g({a:1,b:{c:2}},[3,0,4]))
+=== shorthand properties
+var out=[];function f(alpha,beta){const o={alpha,beta,sum:alpha+beta};const {alpha:A,beta:B}=o;return [o.alpha,A,B]}out.push(f(1,2))
+=== shorthand with a default
+var out=[];function f(){let a,b;({a=1,b=2}={b:5});return [a,b]}out.push(f())
+=== classes
+var out=[];class Animal{constructor(name){this.name=name}speak(){return this.name+' makes a sound'}static create(n){return new this(n)}get upper(){return this.name.toUpperCase()}}
+class Dog extends Animal{speak(){return super.speak()+' (woof)'}}
+const d=Dog.create('Rex');out.push(d.speak(),d.upper,d instanceof Animal,Dog.name)
+=== private fields and static blocks
+var out=[];class C{#x=1;static #y=2;inc(){this.#x++;return this.#x+C.#y}}out.push(new C().inc());class K{static #count=0;static next(){return ++K.#count}static{K.next()}}out.push(K.next())
+=== generators
+var out=[];function* gen(limit){for(let i=0;i<limit;i++){const sq=i*i;yield sq}}for(const v of gen(4))out.push(v)
+=== async and await
+var out=[];async function f(delay){const v=await Promise.resolve(delay*2);return v+1}f(5).then(r=>{out.push(r)});out.push('sync')
+=== labels
+var out=[];outer:for(let i=0;i<3;i++){for(let j=0;j<3;j++){if(j==2)continue outer;if(i==2)break outer;out.push(i*10+j)}}
+=== switch with let
+var out=[];function f(k){switch(k){case 1:{let z=k+1;return z}case 2:let w=k*3;return w;default:return -1}}out.push(f(1),f(2),f(3))
+=== try catch finally
+var out=[];function f(){try{throw new Error('boom')}catch(err){var msg=err.message;return msg}finally{out.push('fin')}}out.push(f())
+=== catch parameter and var with the same name
+var out=[];function f(){try{throw 1}catch(e){var e=2;out.push(e)}return e}out.push(f())
+=== nested template literals
+var out=[];function f(a,b){return `x${a}y${`z${b}`}w  two  spaces`}out.push(f(1,2))
+=== regular expressions and division
+var out=[];function f(a,b,g){var r=a/b/g;var m=/b+/g.exec('abbbc');return [r,m[0]]}out.push(f(8,2,2))
+=== lines without semicolons
+var out=[];function f(a){var x=a
+var y=x+1
+;[1,2].forEach(function(v){out.push(v+y)})
+x
+++y
+return
+y}
+out.push(f(1))
+=== return with a line break
+var out=[];function f(){return {a:1}}function g(){return
+{a:1}}out.push(typeof f(),typeof g())
+=== getters and setters
+var out=[];function f(init){var _v=init;return {get v(){return _v},set v(n){_v=n*2}}}var o=f(1);o.v=5;out.push(o.v)
+=== the arguments object
+var out=[];function f(first,second){return arguments.length+first+second}out.push(f(1,2,3))
+=== named function expression
+var out=[];var fact=function inner(n){return n<2?1:n*inner(n-1)};out.push(fact(5))
+=== hoisting
+var out=[];function f(){out.push(typeof inner,v);var v=3;function inner(){return v}return inner()}out.push(f())
+=== this and closures
+var out=[];var o={val:3,get:function(){var self=this;return (function(mult){return self.val*mult})(2)}};out.push(o.get())
+=== closures in a loop
+var out=[];function make(list){var total=0,fns=[];for(var i=0;i<list.length;i++){(function(item){fns.push(function(){total+=item;return total})})(list[i])}return fns}var fs=make([1,2,3]);out.push(fs[0](),fs[1](),fs[2]())
+=== let in a loop
+var out=[];var fns=[];for(let i=0;i<3;i++){fns.push(()=>i)}out.push(fns.map(f=>f()))
+=== comma and conditional
+var out=[];function f(a,b){var r=(a++,b++,a+b);return r}function g(n){return n>5?'big':n>2?'mid':'small'}out.push(f(1,2),g(1),g(3),g(9))
+=== optional chaining and spread
+var out=[];function f(o){return o?.a?.[0]??'none'}function h(...args){return Math.max(...args,...[10,20])}out.push(f({a:[7]}),f(null),f({}),h(1,2,3))
+=== object methods
+var out=[];var obj={method(first){return first+1},async am(second){return second},*g(third){yield third},['comp'+'uted'](fourth){return fourth}};out.push(obj.method(1),obj.computed(5),[...obj.g(7)])
+=== module pattern
+var out=[];var api=(function(){var secret=42;function reveal(){return secret}return {reveal:reveal}})();out.push(api.reveal())
+=== numbers
+var out=[];function f(n){return 1..toString()+n.toString()+(2).toFixed(1)+1 .toString()}out.push(f(3),String(1n+2n),0.1+0.2,1e3,0xff,1_000)
+=== unicode names
+var out=[];function f(héllo,\u0062){var 变量=héllo+b;return 变量}out.push(f(1,2))
+=== long variable names
+var out=[];function compute(firstOperand,secondOperand,thirdOperand){var intermediate=firstOperand*secondOperand;var finalResult=intermediate+thirdOperand;return finalResult}out.push(compute(2,3,4))
+=== many variables in nested functions
+var out=[];function outer(alphaOne,alphaTwo){var betaOne=alphaOne+1;function middle(gammaOne){var deltaOne=gammaOne+betaOne;function inner(epsilonOne){return epsilonOne+deltaOne+alphaTwo}return inner(1)}return middle(10)}out.push(outer(1,2))
